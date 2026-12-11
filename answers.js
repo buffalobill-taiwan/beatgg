@@ -121,4 +121,12 @@ const answers = [
       '7befb63008490b292a1ff7f8dff4ae656d399626e6fefb53f31280d86929eda8',
     ],
   },
+  {
+    code: 'W6_7_9',
+    hashes: [
+      '98595835e719acea4e884b10b7c94e691c3e1858dc91a07686fe7e94b77464cf',
+      'f2c74b921523758d8594fafd178ff86f5cfc2aa895af1b645b1e99dc4f8c46bf',
+      '21bf4e6c0a26067c3be9d442ef23e8c1872bb3a32c4db0392dd6975d895ad866',
+    ],
+  },
 ];
