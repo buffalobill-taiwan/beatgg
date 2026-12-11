@@ -97,4 +97,28 @@ const answers = [
       '4aab48f0143c534e98b4cdaa96e05d9c8c45a574faaace3577008a0b2711ae07',
     ],
   },
+  {
+    code: 'B8_8',
+    hashes: [
+      '2d7f4743118aef87590976ae7eaa9087f48fee5ab93f89fdd0b9cc52d6948eb6',
+      '64fa4c11947a27a9141b6cbfca6b5e664e2c5aa98747d1e70cbbfe2bfbdbc1ec',
+      'bb9b9010711b7c1fdc45ee0663af8732ae4c64fe099af4580ac2318a3282d1ac',
+    ],
+  },
+  {
+    code: 'U9_7b',
+    hashes: [
+      'bcf1d11458dcc19b5a7678e758f50d97d445cc0c62fe022a3a1b9a52391c7d7c',
+      '4e1b10751c1c30dfac61e481fab2cec88dc02e41574218fa136e0d123cbaf6b7',
+      '27c3b5ee364bcfaff9dcef2b198c9632a5425f3972359b34e745b0a62b274ada',
+    ],
+  },
+  {
+    code: 'W7_9',
+    hashes: [
+      'cb372777339d9911b8824cb0570cc1ba27553b8b781bc39b165fc7a6fb1962d9',
+      'dfa1c4950ce4108446077070da5896b0bc7e162327076871ff8d451a8184b49e',
+      '7befb63008490b292a1ff7f8dff4ae656d399626e6fefb53f31280d86929eda8',
+    ],
+  },
 ];
