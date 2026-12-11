@@ -139,4 +139,12 @@ const answers = [
       'cd9b44a2a9bedd6aec78410b20c96ad3653f9f6bc5a3bf3a3cb7467b934df414',
     ],
   },
+  {
+    code: 'A11_9',
+    hashes: [
+      '4669cb1624f3188bfc86e732c54eef7ee0327ce59a983c5c1d5d364c85c23adc',
+      'a14144c14ebf75f7028d7548f6224b86c8f316cac3480b50255124db13976d8f',
+      '9f6bc9e5edd3b38acae6794c05c887904bfaa6fe3a5e9f2ab1833a8aa212f6bf',
+    ],
+  },
 ];
