@@ -1,6 +1,6 @@
-# Beat Storm Slayer
+# Beat Gideon & Goblin
 
-Beat Storm Slayer is a Magic: The Gathering Three Card Blind (3CB) puzzle.
+Beat Gideon & Goblin is a Magic: The Gathering Three Card Blind (3CB) puzzle.
 Build a deck with City of Traitors, Black Lotus, and a third card of your choice.
 Your deck must beat City of Traitors, Black Lotus, and Elspeth, Storm Slayer
 both on the play and on the draw for a 6–0 (WW) result.
