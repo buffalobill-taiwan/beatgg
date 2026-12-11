@@ -1,10 +1,11 @@
 # Beat Gideon & Goblin
 
 Beat Gideon & Goblin is a Magic: The Gathering Three Card Blind (3CB) puzzle.
-Build a deck with City of Traitors, Black Lotus, and a third card of your choice.
-Your deck must beat City of Traitors, Black Lotus, and Elspeth, Storm Slayer
+Build a deck with Black Lotus, One with Nothing, and a third card of your choice.
+Your deck must beat Black Lotus, Gideon of the Trials, and Goblin Chainwhirler
 both on the play and on the draw for a 6–0 (WW) result.
-[Play on GitHub Pages](https://buffalobill-taiwan.github.io/beatslayer/)
+
+[Play on GitHub Pages](https://buffalobill-taiwan.github.io/beatgg/)
 
 ## How to play
 
