@@ -1,5 +1,6 @@
 const colorOrder = 'CWUBRGZAL';
-const storageKey = 'beatslayer:solved:v1';
+const storageKey = 'beatgg:solved:v1';
+const legacyStorageKey = 'beatslayer:solved:v1';
 const emblemGuesses = new Set(["thassa's oracle", 'laboratory maniac']);
 
 answers.sort((first, second) =>
@@ -185,11 +186,16 @@ function formatCardName(name) {
 const solved = new Map();
 
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
+  const current = localStorage.getItem(storageKey);
+  const legacy = current === null ? localStorage.getItem(legacyStorageKey) : null;
+  const saved = JSON.parse(current ?? legacy);
   for (const { id } of rows) {
     if (typeof saved?.[id] === 'string' && saved[id].trim()) {
       solved.set(id, formatCardName(saved[id]));
     }
+  }
+  if (legacy !== null) {
+    localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(solved)));
   }
 } catch {
   // The puzzle is playable when saved progress is unavailable.
@@ -397,7 +403,7 @@ downloadProgress.addEventListener('click', () => {
     if (url === 'data:,') throw new Error('Empty PNG');
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'beatslayer-progress.png';
+    link.download = 'beatgg-progress.png';
     link.click();
     shareImageError.hidden = true;
   } catch {
@@ -421,7 +427,7 @@ resetProgress.addEventListener('click', () => {
   if (!window.confirm('Reset your progress? All solved answers will be cleared.')) return;
 
   try {
-    localStorage.removeItem(storageKey);
+    localStorage.setItem(storageKey, '{}');
   } catch {
     feedback.textContent = 'Unable to reset saved progress.';
     return;
