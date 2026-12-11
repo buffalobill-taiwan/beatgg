@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beat Gideon &amp; Goblin</title>
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css?v=6">
   <script src="./answers.js" defer></script>
   <script src="./script.js" defer></script>
 </head>
@@ -28,7 +28,7 @@
           <button type="submit">Check</button>
         </div>
       </form>
-      <p id="feedback" role="status">Try your best~</p>
+      <p id="feedback" role="status">Try "Thassa's Oracle" and "Laboratory Maniac".</p>
     </section>
     <table id="answers" aria-label="Puzzle answers" hidden>
       <thead>
@@ -44,6 +44,13 @@
       <button type="button" id="share-progress" aria-haspopup="dialog" hidden>Share Progress</button>
       <button type="button" id="reset-progress" hidden>Reset progress</button>
     </div>
+    <dialog id="emblem-dialog" aria-label="Gideon's emblem">
+      <img src="./img/emblem.png" alt="Emblem — Gideon" width="480" height="669">
+      <span id="emblem-speech" hidden>
+        <span aria-hidden="true">No! No! No!</span>
+        <span id="emblem-speech-text" role="status"></span>
+      </span>
+    </dialog>
     <dialog id="share-dialog" aria-labelledby="share-title">
       <h2 id="share-title">Share Progress</h2>
       <div class="share-tabs" role="tablist" aria-label="Share format">

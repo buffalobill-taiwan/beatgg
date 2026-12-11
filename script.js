@@ -1,9 +1,6 @@
 const colorOrder = 'CWUBRGZAL';
 const storageKey = 'beatslayer:solved:v1';
-const starterAnswerIds = [
-  'a57712a775b5a07187ee39381f4b349acbdd4d6b6fc9e9e9ab2e9483075c8f14', // Thassa's Oracle
-  '29f290277a95a7bfff52dd2018a0d8bc2effbaf686292bc7033b1e46b2c530ff', // Jace, Wielder of Mysteries
-];
+const emblemGuesses = new Set(["thassa's oracle", 'laboratory maniac']);
 
 answers.sort((first, second) =>
   colorOrder.indexOf(first.code[0]) - colorOrder.indexOf(second.code[0]) ||
@@ -20,6 +17,11 @@ const answerBody = document.querySelector('#answers tbody');
 const resetProgress = document.querySelector('#reset-progress');
 const shareProgress = document.querySelector('#share-progress');
 const shareDialog = document.querySelector('#share-dialog');
+const emblemDialog = document.querySelector('#emblem-dialog');
+const emblemImage = emblemDialog.querySelector('img');
+const emblemSpeech = document.querySelector('#emblem-speech');
+const emblemSpeechText = document.querySelector('#emblem-speech-text');
+emblemDialog.addEventListener('cancel', (event) => event.preventDefault());
 const shareText = document.querySelector('#share-text');
 const shareTabs = Array.from(shareDialog.querySelectorAll('[role="tab"]'));
 const shareImage = document.querySelector('#share-image');
@@ -274,13 +276,37 @@ function revealAnswer(entry, answerName, reposition) {
   entry.revealFrame = requestAnimationFrame(waitForScroll);
 }
 
+function normalizeCardName(name) {
+  return name.normalize('NFKC').trim().toLowerCase();
+}
+
 async function hashName(name) {
-  const normalized = name.normalize('NFKC').trim().toLowerCase();
-  const bytes = new TextEncoder().encode(normalized);
+  const bytes = new TextEncoder().encode(normalizeCardName(name));
   const digest = await crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(digest), (byte) =>
     byte.toString(16).padStart(2, '0'),
   ).join('');
+}
+
+async function playEmblem() {
+  try {
+    await emblemImage.decode();
+  } catch {
+    return;
+  }
+
+  emblemDialog.showModal();
+  try {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    for (let count = 1; count <= 3; count += 1) {
+      emblemSpeechText.textContent = 'No! '.repeat(count).trimEnd();
+      emblemSpeech.hidden = false;
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+  } finally {
+    emblemSpeech.hidden = true;
+    emblemDialog.close();
+  }
 }
 
 if (answers.length > 0) {
@@ -289,8 +315,6 @@ if (answers.length > 0) {
   updateProgress();
   if (solved.size === answers.length) {
     feedback.textContent = 'You found every answer!';
-  } else if (starterAnswerIds.every((id) => solved.has(id))) {
-    feedback.textContent = 'Input the Cardname';
   }
 }
 
@@ -427,14 +451,22 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
-  if (!globalThis.crypto?.subtle) {
-    feedback.textContent = 'Open the game over HTTPS to check your answer.';
-    return;
-  }
-
   guess.readOnly = true;
   resetProgress.disabled = true;
   try {
+    if (emblemGuesses.has(normalizeCardName(name))) {
+      await playEmblem();
+      feedback.textContent = 'That card is not an answer.';
+      guess.focus();
+      guess.select();
+      return;
+    }
+
+    if (!globalThis.crypto?.subtle) {
+      feedback.textContent = 'Open the game over HTTPS to check your answer.';
+      return;
+    }
+
     const hash = await hashName(name);
     const answer = answers.find(({ hashes }) => hashes.includes(hash));
 
