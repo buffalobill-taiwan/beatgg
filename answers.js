@@ -155,4 +155,12 @@ const answers = [
       '7cccd9d18f6e2ac7f7448dd522d2614233452de640f941c5625abe8e583dc021',
     ],
   },
+  {
+    code: 'Z8_6_7',
+    hashes: [
+      'bc19da8789ff7468fed3be534c99196e508d8a9b3de6dd6c86074f344c6ea4a9',
+      'cfa161d1b4109f42c972b17cdf7ab9b3d335d337e47f24d25e6bfa82ae585261',
+      '316b2d4709d31c5b2f6ffeaf3a183ba98c0f07090e9b5494d912cd5ccaaa1bd7',
+    ],
+  },
 ];
