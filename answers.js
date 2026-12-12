@@ -147,4 +147,12 @@ const answers = [
       '9f6bc9e5edd3b38acae6794c05c887904bfaa6fe3a5e9f2ab1833a8aa212f6bf',
     ],
   },
+  {
+    code: 'W7_8_7',
+    hashes: [
+      '517eedf06ba95ef462940c27d299a56f39fea5574d3566a440d4ff23b26b4ca1',
+      'bde57c7c691c64656d4e5cd8cb27a02d711823730f58571a6b4fed82197f9e3a',
+      '7cccd9d18f6e2ac7f7448dd522d2614233452de640f941c5625abe8e583dc021',
+    ],
+  },
 ];
