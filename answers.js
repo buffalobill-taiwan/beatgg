@@ -163,4 +163,12 @@ const answers = [
       '316b2d4709d31c5b2f6ffeaf3a183ba98c0f07090e9b5494d912cd5ccaaa1bd7',
     ],
   },
+  {
+    code: 'B4_8_5_4',
+    hashes: [
+      '17a75506c0945f9ac63a75675664527aa323ad5f9e2024805a6724f96ef56ca6',
+      '56060dfe91ab75d32f68fdabaf3873b979395733d1a398f22b3a9b162556ad88',
+      '8bb975298e64f4d806f861a63ff4fe72aa6a487c6a09eb66682c6d90d4eb9488',
+    ],
+  },
 ];
