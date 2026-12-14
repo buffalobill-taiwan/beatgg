@@ -209,4 +209,13 @@ const answers = [
       '698d189c075e4cd6d9ffde4ad5c9f72f4625b85f0adcf92f8cbac42add9393c9',
     ],
   },
+  {
+    code: 'B7_2_6',
+    hashes: [
+      'fd0281dd2cb53fb8849cdf23ce4b22c59fdc6c8c6c3f482fe0f79e9182d1ed4e',
+      '6b44db5d8eefbc2980652aeca391a71063fd5b2fc1adb36b905e97ddc85aed11',
+      'f69888f4ee357237af6ba82e16d08a591e5b0dc04ebce130d4b226e279bf43e0',
+      '82bf578bad7535deee43e63d34c465c06600b1d6b6218c4f1a9ae4be4e4f2ce1',
+    ],
+  },
 ];
