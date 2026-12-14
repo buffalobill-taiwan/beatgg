@@ -201,4 +201,12 @@ const answers = [
       'f5563d075945ea99a836945711fd38db6fb692ff0bfb5988b90e17fa286c17d6',
     ],
   },
+  {
+    code: 'R6_7',
+    hashes: [
+      'f49b0b8656fc335147240f5a464e024abe98bc87bc1a5d40f816625ed512257e',
+      '852bb7d59eb7ed1002b6250655f36965ef0b208bff3ff114477b09a82eb0a7c2',
+      '698d189c075e4cd6d9ffde4ad5c9f72f4625b85f0adcf92f8cbac42add9393c9',
+    ],
+  },
 ];
