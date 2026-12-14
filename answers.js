@@ -179,4 +179,12 @@ const answers = [
       'a8626a8fc12438f21c3c13d3958c032aeb4b8cd8f7c7ba589cef47edda271dd6',
     ],
   },
+  {
+    code: 'U5_11',
+    hashes: [
+      'f3f1850afb03cc95011d6ab388d6c55a339068e21cb40761576c628cc1b51a97',
+      'd7aed2daf7a96629ba73eaec04eec00ed6cc65d1030ca4dddd0c3279eabc6260',
+      '85981e060db7fdaf5d1a87d9a9a5709834ec9c865c33c7c54a0388819b7eb883',
+    ],
+  },
 ];
