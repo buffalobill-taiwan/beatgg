@@ -171,4 +171,12 @@ const answers = [
       '8bb975298e64f4d806f861a63ff4fe72aa6a487c6a09eb66682c6d90d4eb9488',
     ],
   },
+  {
+    code: 'G8_9',
+    hashes: [
+      'e162bb1671b87dbbb5014e98702d58fd8f3f0e93872d7b13ee79b104febc41fb',
+      '0d2f8f535446c671abe3e867af0aa5e775ba660a6a130c265cf8593f3ff930db',
+      'a8626a8fc12438f21c3c13d3958c032aeb4b8cd8f7c7ba589cef47edda271dd6',
+    ],
+  },
 ];
