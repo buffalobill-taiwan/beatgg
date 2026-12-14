@@ -187,4 +187,18 @@ const answers = [
       '85981e060db7fdaf5d1a87d9a9a5709834ec9c865c33c7c54a0388819b7eb883',
     ],
   },
+  {
+    code: 'G7_8',
+    hashes: [
+      '2512930d0e22b4eccb2178ebdf2edab1806aea855bf9e0e65d2af898a57bd3e5',
+    ],
+  },
+  {
+    code: 'G7_10',
+    hashes: [
+      'cb24a4c0fac0ead459e32854163cefc511536a7fe7e55ddda48c9bbe665da6a3',
+      'e0f2f2c678393fdd7f4de5dc45d825b39b984d14eed8676520391e05da8feba6',
+      'f5563d075945ea99a836945711fd38db6fb692ff0bfb5988b90e17fa286c17d6',
+    ],
+  },
 ];
