@@ -1,6 +1,8 @@
 const colorOrder = 'CWUBRGZAL';
-const storageKey = 'beatgg:solved:v1';
-const emblemGuesses = new Set(["thassa's oracle", 'laboratory maniac']);
+const { title, storageKey, initialFeedback, downloadName, nonono, starterAnswerIds = [] } = quizConfig;
+const nononoGuesses = new Set((nonono?.guesses ?? []).map(normalizeCardName));
+document.title = title;
+document.querySelector('h1').textContent = title;
 
 answers.sort((first, second) =>
   colorOrder.indexOf(first.code[0]) - colorOrder.indexOf(second.code[0]) ||
@@ -12,6 +14,7 @@ const guess = document.querySelector('#guess');
 const progress = document.querySelector('#progress');
 const guessPanel = document.querySelector('.guess-panel');
 const feedback = document.querySelector('#feedback');
+feedback.textContent = initialFeedback;
 const answerTable = document.querySelector('#answers');
 const answerBody = document.querySelector('#answers tbody');
 const resetProgress = document.querySelector('#reset-progress');
@@ -21,6 +24,13 @@ const emblemDialog = document.querySelector('#emblem-dialog');
 const emblemImage = emblemDialog.querySelector('img');
 const emblemSpeech = document.querySelector('#emblem-speech');
 const emblemSpeechText = document.querySelector('#emblem-speech-text');
+if (nonono) {
+  emblemDialog.setAttribute('aria-label', nonono.imageAlt || 'Card reaction');
+  emblemImage.alt = nonono.imageAlt || '';
+  emblemImage.hidden = !nonono.image;
+  if (nonono.image) emblemImage.src = nonono.image;
+  emblemSpeech.querySelector('[aria-hidden]').textContent = Array(3).fill('No!').join(nonono.separator ?? ' ');
+}
 emblemDialog.addEventListener('cancel', (event) => event.preventDefault());
 const shareText = document.querySelector('#share-text');
 const shareTabs = Array.from(shareDialog.querySelectorAll('[role="tab"]'));
@@ -278,7 +288,7 @@ async function hashName(name) {
 
 async function playEmblem() {
   try {
-    await emblemImage.decode();
+    if (nonono.image) await emblemImage.decode();
   } catch {
     return;
   }
@@ -287,7 +297,7 @@ async function playEmblem() {
   try {
     await new Promise((resolve) => setTimeout(resolve, 500));
     for (let count = 1; count <= 3; count += 1) {
-      emblemSpeechText.textContent = 'No! '.repeat(count).trimEnd();
+      emblemSpeechText.textContent = Array(count).fill('No!').join(nonono.separator ?? ' ');
       emblemSpeech.hidden = false;
       await new Promise((resolve) => setTimeout(resolve, 500));
     }
@@ -303,6 +313,8 @@ if (answers.length > 0) {
   updateProgress();
   if (solved.size === answers.length) {
     feedback.textContent = 'You found every answer!';
+  } else if (starterAnswerIds.length > 0 && starterAnswerIds.every((id) => solved.has(id))) {
+    feedback.textContent = 'Input the Cardname';
   }
 }
 
@@ -385,7 +397,7 @@ downloadProgress.addEventListener('click', () => {
     if (url === 'data:,') throw new Error('Empty PNG');
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'beatgg-progress.png';
+    link.download = downloadName;
     link.click();
     shareImageError.hidden = true;
   } catch {
@@ -442,7 +454,7 @@ form.addEventListener('submit', async (event) => {
   guess.readOnly = true;
   resetProgress.disabled = true;
   try {
-    if (emblemGuesses.has(normalizeCardName(name))) {
+    if (nononoGuesses.has(normalizeCardName(name))) {
       await playEmblem();
       feedback.textContent = 'That card is not an answer.';
       guess.focus();
