@@ -1,6 +1,5 @@
 const colorOrder = 'CWUBRGZAL';
 const storageKey = 'beatgg:solved:v1';
-const legacyStorageKey = 'beatslayer:solved:v1';
 const emblemGuesses = new Set(["thassa's oracle", 'laboratory maniac']);
 
 answers.sort((first, second) =>
@@ -174,16 +173,11 @@ function formatCardName(name) {
 const solved = new Map();
 
 try {
-  const current = localStorage.getItem(storageKey);
-  const legacy = current === null ? localStorage.getItem(legacyStorageKey) : null;
-  const saved = JSON.parse(current ?? legacy);
+  const saved = JSON.parse(localStorage.getItem(storageKey));
   for (const { id } of rows) {
     if (typeof saved?.[id] === 'string' && saved[id].trim()) {
       solved.set(id, formatCardName(saved[id]));
     }
-  }
-  if (legacy !== null) {
-    localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(solved)));
   }
 } catch {
   // The puzzle is playable when saved progress is unavailable.
@@ -415,7 +409,7 @@ resetProgress.addEventListener('click', () => {
   if (!window.confirm('Reset your progress? All solved answers will be cleared.')) return;
 
   try {
-    localStorage.setItem(storageKey, '{}');
+    localStorage.removeItem(storageKey);
   } catch {
     feedback.textContent = 'Unable to reset saved progress.';
     return;
